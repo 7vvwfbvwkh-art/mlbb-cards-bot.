@@ -1,0 +1,128 @@
+[
+ {
+  "id": 1,
+  "hero": "Alucard",
+  "name": "Lightborn - Striker",
+  "rarity": "lightborn",
+  "series": "Lightborn"
+ },
+ {
+  "id": 2,
+  "hero": "Granger",
+  "name": "Lightborn - Overrider",
+  "rarity": "lightborn",
+  "series": "Lightborn"
+ },
+ {
+  "id": 3,
+  "hero": "Fanny",
+  "name": "Lightborn - Ranger",
+  "rarity": "lightborn",
+  "series": "Lightborn"
+ },
+ {
+  "id": 4,
+  "hero": "Harith",
+  "name": "Lightborn - Inspirer",
+  "rarity": "lightborn",
+  "series": "Lightborn"
+ },
+ {
+  "id": 5,
+  "hero": "Tigreal",
+  "name": "Lightborn - Defender",
+  "rarity": "lightborn",
+  "series": "Lightborn"
+ },
+ {
+  "id": 6,
+  "hero": "Gusion",
+  "name": "Cosmic Gleam",
+  "rarity": "legend"
+ },
+ {
+  "id": 7,
+  "hero": "Miya",
+  "name": "Modena Butterfly",
+  "rarity": "legend"
+ },
+ {
+  "id": 8,
+  "hero": "Alucard",
+  "name": "Obsidian Blade",
+  "rarity": "legend"
+ },
+ {
+  "id": 9,
+  "hero": "Saber",
+  "name": "Codename - Storm",
+  "rarity": "legend"
+ },
+ {
+  "id": 10,
+  "hero": "Saber",
+  "name": "Spacetime Shard",
+  "rarity": "collector"
+ },
+ {
+  "id": 11,
+  "hero": "Lunox",
+  "name": "Butterfly Seraphim",
+  "rarity": "collector"
+ },
+ {
+  "id": 12,
+  "hero": "Paquito",
+  "name": "Kyo Kusanagi",
+  "rarity": "limited",
+  "series": "The King of Fighters"
+ },
+ {
+  "id": 13,
+  "hero": "Chou",
+  "name": "Iori Yagami",
+  "rarity": "limited",
+  "series": "The King of Fighters"
+ },
+ {
+  "id": 14,
+  "hero": "Gusion",
+  "name": "K'",
+  "rarity": "limited",
+  "series": "The King of Fighters"
+ },
+ {
+  "id": 15,
+  "hero": "Guinevere",
+  "name": "Athena Asamiya",
+  "rarity": "limited",
+  "series": "The King of Fighters"
+ },
+ {
+  "id": 16,
+  "hero": "Johnson",
+  "name": "Optimus Prime",
+  "rarity": "limited",
+  "series": "Transformers"
+ },
+ {
+  "id": 17,
+  "hero": "Granger",
+  "name": "Megatron",
+  "rarity": "limited",
+  "series": "Transformers"
+ },
+ {
+  "id": 18,
+  "hero": "X.Borg",
+  "name": "Grimlock",
+  "rarity": "limited",
+  "series": "Transformers"
+ },
+ {
+  "id": 19,
+  "hero": "Gusion",
+  "name": "Holy Blade",
+  "rarity": "epic"
+ }
+]
