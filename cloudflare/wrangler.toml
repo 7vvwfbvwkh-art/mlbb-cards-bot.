@@ -1,0 +1,28 @@
+name = "mlbb-cards-bot"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Переменные, заданные в панели Cloudflare, не затираются при деплое
+keep_vars = true
+
+# База D1. ID не указан: Cloudflare создаст базу сам при первом деплое.
+# Таблицы бот создаёт сам при первом запросе.
+[[d1_databases]]
+binding = "DB"
+database_name = "mlbb-cards"
+
+# Раз в минуту проверяем, не пора ли бросить карточку в чаты с /drops_on
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+# Необязательные настройки (секунды / BP). Можно менять и в панели.
+# [vars]
+# BOT_USERNAME = "MyMlbbCardsBot"
+# DROP_COOLDOWN = "10800"
+# CHAT_DROP_INTERVAL = "3600"
+# CHAT_DROP_JITTER = "1200"
+# PACK_PRICE = "600"
+# PACK_SIZE = "3"

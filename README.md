@@ -37,3 +37,6 @@ collector, starlight, epic, special, elite, basic (или по-русски).
 /drop, /cards (ответом — чужая коллекция), /card N, /find текст,
 /give N и /trade N M (ответом на сообщение), /sell N, /pack, /profile, /top, /rarity,
 /drops_on, /drops_off (админы группы).
+
+## Без своего сервера
+Версия для Cloudflare Workers (бесплатно, вебхук + D1) — в папке `cloudflare/`, инструкция в `cloudflare/README.md`.
