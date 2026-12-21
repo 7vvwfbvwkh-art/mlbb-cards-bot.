@@ -8,6 +8,7 @@ import numpy as np, torch
 from PIL import Image
 from spandrel import ModelLoader
 
+TARGET_W = 960
 MODEL_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
 
 
@@ -34,6 +35,14 @@ def main():
         try:
             req = urllib.request.Request(s["art"], headers={"User-Agent": "mlbb-cards-bot/0.1 (fan project)"})
             im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert("RGB")
+            if im.width >= TARGET_W:
+                # редкие арты уже в высоком разрешении — нейросеть не нужна
+                im.resize((TARGET_W, round(im.height * TARGET_W / im.width)), Image.LANCZOS) \
+                  .save(os.path.join(a.out, f"{s['id']}.webp"), quality=92, method=4)
+                print(f"[{n}/{len(todo)}] #{s['id']} already HD", flush=True)
+                continue
+            if im.width > 320:  # ограничиваем вход, чтобы не кончилась память
+                im = im.resize((320, round(im.height * 320 / im.width)), Image.LANCZOS)
             x = torch.from_numpy(np.asarray(im).copy()).permute(2, 0, 1).float().div(255).unsqueeze(0)
             with torch.inference_mode():
                 y = model(x).clamp(0, 1)[0].permute(1, 2, 0).mul(255).round().byte().numpy()
