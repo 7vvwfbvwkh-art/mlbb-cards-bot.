@@ -78,7 +78,7 @@ HELP = f"""<b>Карточки скинов MLBB</b> — собирай, дар�
 /drop — бесплатная карточка (раз в {config.DROP_COOLDOWN // 3600} ч)
 /cards — твоя коллекция
 /card 123 — посмотреть карточку
-/find Gusion — поиск по герою или скину
+/find Госсен — поиск по герою или скину
 /give 123 — ответом на сообщение: подарить карточку
 /trade 123 456 — ответом на сообщение: предложить обмен
    (твоя #123 на его #456)
@@ -136,7 +136,7 @@ async def cmd_card(msg: Message, command: CommandObject):
 @router.message(Command("find"))
 async def cmd_find(msg: Message, command: CommandObject):
     if not command.args or len(command.args.strip()) < 2:
-        await msg.reply("Пример: /find Gusion")
+        await msg.reply("Пример: /find Госсен")
         return
     found = catalog.search(command.args.strip())
     if not found:
