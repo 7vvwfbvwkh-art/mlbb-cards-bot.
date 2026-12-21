@@ -1,0 +1,57 @@
+{
+ "batchcomplete": "",
+ "query": {
+  "allpages": [
+   {
+    "pageid": 2465,
+    "ns": 0,
+    "title": "Gusion"
+   },
+   {
+    "pageid": 40583,
+    "ns": 0,
+    "title": "Gusion/Archives"
+   },
+   {
+    "pageid": 3029,
+    "ns": 0,
+    "title": "Gusion/Audio"
+   },
+   {
+    "pageid": 32346,
+    "ns": 0,
+    "title": "Gusion/Audio/id"
+   },
+   {
+    "pageid": 30962,
+    "ns": 0,
+    "title": "Gusion/Audio/ja"
+   },
+   {
+    "pageid": 3097,
+    "ns": 0,
+    "title": "Gusion/Cosmetics"
+   },
+   {
+    "pageid": 4751,
+    "ns": 0,
+    "title": "Gusion/Guide"
+   },
+   {
+    "pageid": 55267,
+    "ns": 0,
+    "title": "Gusion/MCGG/Hero"
+   },
+   {
+    "pageid": 9344,
+    "ns": 0,
+    "title": "Gusion/Mastery Code"
+   },
+   {
+    "pageid": 5717,
+    "ns": 0,
+    "title": "Gusion/Patch history"
+   }
+  ]
+ }
+}

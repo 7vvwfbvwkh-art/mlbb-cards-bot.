@@ -1,0 +1,281 @@
+{
+ "batchcomplete": "",
+ "continue": {
+  "sroffset": 30,
+  "continue": "-||"
+ },
+ "query": {
+  "search": [
+   {
+    "ns": 0,
+    "title": "Gusion/Cosmetics",
+    "pageid": 3097,
+    "size": 46,
+    "wordcount": 6,
+    "snippet": "",
+    "timestamp": "2025-05-21T10:55:22Z"
+   },
+   {
+    "ns": 0,
+    "title": "Grand skins",
+    "pageid": 53099,
+    "size": 22038,
+    "wordcount": 2687,
+    "snippet": "",
+    "timestamp": "2026-12-17T13:54:16Z"
+   },
+   {
+    "ns": 0,
+    "title": "Licensed skins",
+    "pageid": 49402,
+    "size": 9301,
+    "wordcount": 1115,
+    "snippet": "",
+    "timestamp": "2026-11-24T20:07:58Z"
+   },
+   {
+    "ns": 0,
+    "title": "Skin gallery",
+    "pageid": 50004,
+    "size": 54699,
+    "wordcount": 7692,
+    "snippet": "",
+    "timestamp": "2026-10-05T04:05:25Z"
+   },
+   {
+    "ns": 0,
+    "title": "Gusion",
+    "pageid": 2465,
+    "size": 19099,
+    "wordcount": 2638,
+    "snippet": "",
+    "timestamp": "2026-12-18T02:36:23Z"
+   },
+   {
+    "ns": 0,
+    "title": "Upcoming content",
+    "pageid": 12268,
+    "size": 12762,
+    "wordcount": 1682,
+    "snippet": "",
+    "timestamp": "2026-12-16T14:08:26Z"
+   },
+   {
+    "ns": 0,
+    "title": "Gusion/Audio",
+    "pageid": 3029,
+    "size": 10096,
+    "wordcount": 1568,
+    "snippet": "",
+    "timestamp": "2026-11-09T07:03:23Z"
+   },
+   {
+    "ns": 0,
+    "title": "Deluxe skins",
+    "pageid": 49433,
+    "size": 17389,
+    "wordcount": 2347,
+    "snippet": "",
+    "timestamp": "2026-08-21T04:08:19Z"
+   },
+   {
+    "ns": 0,
+    "title": "Supreme skins",
+    "pageid": 26909,
+    "size": 2901,
+    "wordcount": 386,
+    "snippet": "",
+    "timestamp": "2026-12-18T12:11:57Z"
+   },
+   {
+    "ns": 0,
+    "title": "Exceptional skins",
+    "pageid": 53108,
+    "size": 24815,
+    "wordcount": 3225,
+    "snippet": "",
+    "timestamp": "2026-11-29T10:25:06Z"
+   },
+   {
+    "ns": 0,
+    "title": "V.E.N.O.M.",
+    "pageid": 9074,
+    "size": 9581,
+    "wordcount": 1713,
+    "snippet": "",
+    "timestamp": "2024-12-09T14:52:45Z"
+   },
+   {
+    "ns": 0,
+    "title": "Skin Upgrade",
+    "pageid": 18207,
+    "size": 12497,
+    "wordcount": 1892,
+    "snippet": "",
+    "timestamp": "2024-08-05T08:56:47Z"
+   },
+   {
+    "ns": 0,
+    "title": "List of heroes by number of skins",
+    "pageid": 27320,
+    "size": 2890,
+    "wordcount": 425,
+    "snippet": "",
+    "timestamp": "2026-10-23T12:13:38Z"
+   },
+   {
+    "ns": 0,
+    "title": "Exquisite skins",
+    "pageid": 53103,
+    "size": 11028,
+    "wordcount": 1440,
+    "snippet": "",
+    "timestamp": "2026-12-18T12:20:39Z"
+   },
+   {
+    "ns": 0,
+    "title": "Common skins",
+    "pageid": 53106,
+    "size": 17330,
+    "wordcount": 2373,
+    "snippet": "",
+    "timestamp": "2026-11-29T04:24:59Z"
+   },
+   {
+    "ns": 0,
+    "title": "MLBB × The King of Fighters",
+    "pageid": 10585,
+    "size": 4971,
+    "wordcount": 707,
+    "snippet": "",
+    "timestamp": "2025-11-08T13:44:02Z"
+   },
+   {
+    "ns": 0,
+    "title": "MLBB × Star Wars",
+    "pageid": 23246,
+    "size": 14193,
+    "wordcount": 1995,
+    "snippet": "",
+    "timestamp": "2025-05-26T17:08:33Z"
+   },
+   {
+    "ns": 0,
+    "title": "Collector Skins",
+    "pageid": 47806,
+    "size": 7791,
+    "wordcount": 1003,
+    "snippet": "",
+    "timestamp": "2026-11-02T02:01:45Z"
+   },
+   {
+    "ns": 0,
+    "title": "Gusion/Archives",
+    "pageid": 40583,
+    "size": 12172,
+    "wordcount": 1620,
+    "snippet": "",
+    "timestamp": "2026-10-24T00:38:31Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch Notes 1.3.94",
+    "pageid": 46868,
+    "size": 6982,
+    "wordcount": 1064,
+    "snippet": "",
+    "timestamp": "2026-11-07T21:14:35Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch notes",
+    "pageid": 3257,
+    "size": 62047,
+    "wordcount": 8243,
+    "snippet": "",
+    "timestamp": "2026-11-04T21:10:46Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch Notes 1.7.32",
+    "pageid": 41495,
+    "size": 29641,
+    "wordcount": 4393,
+    "snippet": "",
+    "timestamp": "2026-11-07T21:01:36Z"
+   },
+   {
+    "ns": 0,
+    "title": "Avatar Border",
+    "pageid": 16452,
+    "size": 27986,
+    "wordcount": 4150,
+    "snippet": "",
+    "timestamp": "2024-05-03T11:36:21Z"
+   },
+   {
+    "ns": 0,
+    "title": "Gusion/Mastery Code",
+    "pageid": 9344,
+    "size": 2585,
+    "wordcount": 419,
+    "snippet": "",
+    "timestamp": "2026-06-27T04:18:17Z"
+   },
+   {
+    "ns": 0,
+    "title": "Aurora Summon",
+    "pageid": 49428,
+    "size": 3877,
+    "wordcount": 653,
+    "snippet": "",
+    "timestamp": "2025-04-11T04:47:41Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch Notes 1.4.36",
+    "pageid": 12185,
+    "size": 22840,
+    "wordcount": 3516,
+    "snippet": "",
+    "timestamp": "2021-10-24T04:19:59Z"
+   },
+   {
+    "ns": 0,
+    "title": "MLBB × Ducati",
+    "pageid": 49689,
+    "size": 16289,
+    "wordcount": 2296,
+    "snippet": "",
+    "timestamp": "2025-05-26T16:58:55Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch Notes 1.8.92 (Advanced Server)",
+    "pageid": 48583,
+    "size": 6609,
+    "wordcount": 924,
+    "snippet": "",
+    "timestamp": "2026-11-07T21:14:48Z"
+   },
+   {
+    "ns": 0,
+    "title": "Patch Notes 1.3.14",
+    "pageid": 11032,
+    "size": 4954,
+    "wordcount": 698,
+    "snippet": "",
+    "timestamp": "2019-08-25T06:20:31Z"
+   },
+   {
+    "ns": 0,
+    "title": "Lesley/Cosmetics",
+    "pageid": 2544,
+    "size": 46,
+    "wordcount": 6,
+    "snippet": "",
+    "timestamp": "2025-05-21T10:53:08Z"
+   }
+  ]
+ }
+}

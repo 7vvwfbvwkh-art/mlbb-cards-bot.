@@ -1,0 +1,184 @@
+{
+ "parse": {
+  "title": "Gusion/Cosmetics",
+  "pageid": 3097,
+  "redirects": [],
+  "templates": [
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Tabs hero"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Hero navigation/sandbox"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Tabs hero/sandbox"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Hero navigation mobile"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Tabs hero mobile"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:BP"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Battle Points"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:DM"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Diamond"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Skin tag"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Magic Core"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:TC"
+   },
+   {
+    "ns": 10,
+    "exists": "",
+    "*": "Template:Twilight Coin"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Hero navigation"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Arguments"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Yesno"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Skin"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Skin/data"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:File"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Feature"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:SimpleHTMLBuilder"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:FontAdj"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Hero/data"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Datecalc"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:ImageLink"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:Filename"
+   },
+   {
+    "ns": 828,
+    "exists": "",
+    "*": "Module:A"
+   }
+  ],
+  "images": [
+   "Hero561-portrait.png",
+   "Battle_Points.png",
+   "Diamond.png",
+   "Skin_border_(Common).png",
+   "Hero562-portrait.png",
+   "Hero563-portrait.png",
+   "Elite_Skin_Tag.png",
+   "Skin_border_(Exceptional).png",
+   "Hero564-portrait.png",
+   "Starlight_Skin_Tag.png",
+   "Hero565-portrait.png",
+   "Valentine_Skin_Tag.png",
+   "Skin_border_(Deluxe).png",
+   "Hero566-portrait.png",
+   "V.E.N.O.M._Skin_Tag.png",
+   "Skin_border_(Grand).png",
+   "Hero567-portrait.png",
+   "KOF_Skin_Tag.png",
+   "Skin_border_(Supreme).png",
+   "Hero568-portrait.png",
+   "Legend_Skin_Tag.png",
+   "Magic_Core.png",
+   "Skin_border_(Exquisite).png",
+   "Hero569-portrait.png",
+   "Collector_Skin_Tag.png",
+   "Hero105610-portrait.png",
+   "Epic_Skin_Tag.png",
+   "Hero105611-portrait.png",
+   "Double_11_Skin_Tag.png",
+   "Hero105613-portrait.png",
+   "Hero105613-color01-portrait.png",
+   "Hero105613-color02-portrait.png",
+   "Tower561-portrait.png",
+   "Twilight_Coin.png",
+   "Tower562-portrait.png"
+  ],
+  "wikitext": {
+   "*": "{{Tabs hero}}\n{{#invoke:Skin|skinPage|Gusion}}"
+  }
+ }
+}
