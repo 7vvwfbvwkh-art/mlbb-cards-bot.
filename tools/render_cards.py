@@ -211,9 +211,14 @@ def main():
         skins = [s for s in skins if s["id"] in want]
     os.makedirs(a.out, exist_ok=True)
 
+    os.makedirs(os.path.join(a.out, "t"), exist_ok=True)
+
     def job(s):
         try:
-            render(s, load_art(s, a.art_dir)).save(os.path.join(a.out, f"{s['id']}.jpg"), quality=86, optimize=False)
+            card = render(s, load_art(s, a.art_dir))
+            card.save(os.path.join(a.out, f"{s['id']}.jpg"), quality=86, optimize=False)
+            # миниатюра для сетки в мини-приложении
+            card.resize((400, 500), Image.LANCZOS).save(os.path.join(a.out, "t", f"{s['id']}.jpg"), quality=82, optimize=False)
             return None
         except Exception as e:
             return f"#{s['id']}: {e!r}"

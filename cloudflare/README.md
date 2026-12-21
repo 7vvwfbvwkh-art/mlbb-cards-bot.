@@ -26,3 +26,9 @@
 - Логи: Worker → Logs (или `npx wrangler tail`).
 - Данные: Storage & Databases → D1 → `mlbb-cards` → Console.
 - Если поменял домен Worker'а — снова открой `/setup`.
+
+## Мини-приложение
+Интерфейс лежит в `public/` (Workers Static Assets), API — `src/api.js` (`/api/*`, вход по подписи
+Telegram initData), картинки идут через `/img/*` с кэшем Cloudflare. Кнопка «🎴 Коллекция» в меню бота
+ставится автоматически при первом сообщении боту после деплоя; в любом чате — команда `/app`.
+Код: `src/core.js` — общая игровая логика, `src/bot.js` — команды, `src/worker.js` — маршруты.

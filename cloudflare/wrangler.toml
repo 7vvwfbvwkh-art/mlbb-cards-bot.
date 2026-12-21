@@ -5,6 +5,11 @@ compatibility_date = "2026-12-01"
 # Переменные, заданные в панели Cloudflare, не затираются при деплое
 keep_vars = true
 
+# Файлы мини-приложения (интерфейс). Всё, чего нет в public, обрабатывает Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
 # База D1. ID не указан: Cloudflare создаст базу сам при первом деплое.
 # Таблицы бот создаёт сам при первом запросе.
 [[d1_databases]]
