@@ -18,7 +18,7 @@ crons = ["* * * * *"]
 # Telegram ID админов бота через запятую (узнать свой — команда /myid).
 # Админам /drop выдаётся без перезарядки.
 [vars]
-ADMIN_IDS = ""
+ADMIN_IDS = "6259591675"
 
 [observability]
 enabled = true
