@@ -7,30 +7,25 @@ from dataclasses import dataclass
 # (сначала выбирается редкость, потом случайный скин внутри неё, поэтому
 # количество скинов в редкости не влияет на её шанс).
 RARITIES = {
-    "legend":    {"title": "Легендарный",     "emoji": "🌈", "weight": 0.5,  "value": 5000},
-    "limited":   {"title": "Лимитированный",  "emoji": "💠", "weight": 1.5,  "value": 2500},
-    "lightborn": {"title": "Lightborn",       "emoji": "☀️", "weight": 1.5,  "value": 2000},
-    "collector": {"title": "Коллекционный",   "emoji": "🔴", "weight": 2.5,  "value": 1500},
-    "starlight": {"title": "Starlight",       "emoji": "⭐", "weight": 4,    "value": 800},
-    "epic":      {"title": "Эпический",       "emoji": "🟣", "weight": 10,   "value": 400},
-    "special":   {"title": "Особый",          "emoji": "🔵", "weight": 15,   "value": 150},
-    "elite":     {"title": "Элитный",         "emoji": "🟢", "weight": 25,   "value": 60},
-    "basic":     {"title": "Обычный",         "emoji": "⚪", "weight": 40,   "value": 20},
+    "supreme":     {"title": "Высший",         "emoji": "🌈", "weight": 0.5, "value": 5000},
+    "grand":       {"title": "Великий",        "emoji": "🔴", "weight": 2.5, "value": 2000},
+    "exquisite":   {"title": "Изысканный",     "emoji": "💠", "weight": 5,   "value": 900},
+    "deluxe":      {"title": "Роскошный",      "emoji": "🟣", "weight": 10,  "value": 400},
+    "exceptional": {"title": "Исключительный", "emoji": "🔵", "weight": 18,  "value": 150},
+    "common":      {"title": "Обычный",        "emoji": "🟢", "weight": 28,  "value": 60},
+    "basic":       {"title": "Базовый",        "emoji": "⚪", "weight": 36,  "value": 20},
 }
 RARITY_ORDER = list(RARITIES)
 
 # Синонимы для импорта из CSV
 RARITY_ALIASES = {
-    "legend": "legend", "legendary": "legend", "легендарный": "legend", "легенда": "legend",
-    "limited": "limited", "exclusive": "limited", "zodiac": "limited", "collab": "limited",
-    "лимитированный": "limited", "эксклюзивный": "limited", "зодиак": "limited",
-    "lightborn": "lightborn",
-    "collector": "collector", "коллекционный": "collector",
-    "starlight": "starlight", "старлайт": "starlight",
-    "epic": "epic", "эпический": "epic", "эпик": "epic",
-    "special": "special", "особый": "special", "спешл": "special",
-    "elite": "elite", "элитный": "elite",
-    "basic": "basic", "normal": "basic", "обычный": "basic", "базовый": "basic",
+    "supreme": "supreme", "высший": "supreme", "legend": "supreme",
+    "grand": "grand", "великий": "grand",
+    "exquisite": "exquisite", "изысканный": "exquisite", "collector": "exquisite",
+    "deluxe": "deluxe", "роскошный": "deluxe", "epic": "deluxe",
+    "exceptional": "exceptional", "исключительный": "exceptional", "starlight": "exceptional",
+    "common": "common", "обычный": "common", "elite": "common", "special": "common",
+    "basic": "basic", "базовый": "basic", "default": "basic",
 }
 
 
@@ -42,6 +37,8 @@ class Skin:
     rarity: str
     series: str = ""
     image: str = ""  # URL или Telegram file_id
+    hero_en: str = ""
+    name_en: str = ""
 
     @property
     def r(self) -> dict:
@@ -62,6 +59,7 @@ class Catalog:
                 id=int(item["id"]), hero=item["hero"], name=item["name"],
                 rarity=item["rarity"], series=item.get("series", ""),
                 image=item.get("image", ""),
+                hero_en=item.get("hero_en", ""), name_en=item.get("name_en", ""),
             )
             if s.rarity not in RARITIES:
                 raise ValueError(f"Неизвестная редкость {s.rarity!r} у скина #{s.id}")
@@ -91,7 +89,7 @@ class Catalog:
     def search(self, query: str, limit: int = 20) -> list[Skin]:
         q = query.lower()
         return [s for s in self.skins.values()
-                if q in s.hero.lower() or q in s.name.lower()][:limit]
+                if any(q in x.lower() for x in (s.hero, s.name, s.hero_en, s.name_en))][:limit]
 
 
 def card_text(skin: Skin, count: int | None = None) -> str:
@@ -100,6 +98,8 @@ def card_text(skin: Skin, count: int | None = None) -> str:
         f"{r['emoji']} <b>{r['title'].upper()}</b>",
         f"<b>{skin.hero}</b> — «{skin.name}»",
     ]
+    if skin.name_en and skin.name_en != skin.name:
+        lines.append(f"<i>{skin.hero_en} — {skin.name_en}</i>")
     if skin.series:
         lines.append(f"Серия: {skin.series}")
     lines.append(f"Карточка <code>#{skin.id}</code> · ценность {r['value']} BP")

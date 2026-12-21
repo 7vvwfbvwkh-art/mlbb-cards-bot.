@@ -5,16 +5,15 @@ import SKINS from "../../skins.json" with { type: "json" };
 
 // ---------- каталог и редкости ----------
 
+// Редкости = тиры скинов в самой игре (Supreme … Common) + базовые скины героев.
 const RARITIES = {
-  legend:    { title: "Легендарный",    emoji: "🌈", weight: 0.5, value: 5000 },
-  limited:   { title: "Лимитированный", emoji: "💠", weight: 1.5, value: 2500 },
-  lightborn: { title: "Lightborn",      emoji: "☀️", weight: 1.5, value: 2000 },
-  collector: { title: "Коллекционный",  emoji: "🔴", weight: 2.5, value: 1500 },
-  starlight: { title: "Starlight",      emoji: "⭐", weight: 4,   value: 800 },
-  epic:      { title: "Эпический",      emoji: "🟣", weight: 10,  value: 400 },
-  special:   { title: "Особый",         emoji: "🔵", weight: 15,  value: 150 },
-  elite:     { title: "Элитный",        emoji: "🟢", weight: 25,  value: 60 },
-  basic:     { title: "Обычный",        emoji: "⚪", weight: 40,  value: 20 },
+  supreme:     { title: "Высший",         emoji: "🌈", weight: 0.5, value: 5000 },
+  grand:       { title: "Великий",        emoji: "🔴", weight: 2.5, value: 2000 },
+  exquisite:   { title: "Изысканный",     emoji: "💠", weight: 5,   value: 900 },
+  deluxe:      { title: "Роскошный",      emoji: "🟣", weight: 10,  value: 400 },
+  exceptional: { title: "Исключительный", emoji: "🔵", weight: 18,  value: 150 },
+  common:      { title: "Обычный",        emoji: "🟢", weight: 28,  value: 60 },
+  basic:       { title: "Базовый",        emoji: "⚪", weight: 36,  value: 20 },
 };
 const ORDER = Object.keys(RARITIES);
 const SKIN = new Map(SKINS.map((s) => [Number(s.id), s]));
@@ -62,6 +61,7 @@ function short(s) {
 function cardText(s, count) {
   const r = RARITIES[s.rarity];
   const lines = [`${r.emoji} <b>${r.title.toUpperCase()}</b>`, `<b>${esc(s.hero)}</b> — «${esc(s.name)}»`];
+  if (s.name_en && s.name_en !== s.name) lines.push(`<i>${esc(s.hero_en || "")} — ${esc(s.name_en)}</i>`);
   if (s.series) lines.push(`Серия: ${esc(s.series)}`);
   lines.push(`Карточка <code>#${s.id}</code> · ценность ${r.value} BP`);
   if (count !== undefined) lines.push(`У тебя: ×${count}`);
@@ -171,7 +171,7 @@ function helpText(env) {
 /drop — бесплатная карточка (раз в ${h} ч)
 /cards — твоя коллекция
 /card 123 — посмотреть карточку
-/find Gusion — поиск по герою или скину
+/find Госсен — поиск по герою или скину
 /give 123 — ответом на сообщение: подарить карточку
 /trade 123 456 — ответом на сообщение: предложить обмен
    (твоя #123 на его #456)
@@ -268,8 +268,9 @@ const COMMANDS = {
 
   async find(env, m, args) {
     const q = args.join(" ").trim().toLowerCase();
-    if (q.length < 2) return send(env, m.chat.id, "Пример: /find Gusion", { replyTo: m.message_id });
-    const found = SKINS.filter((s) => s.hero.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)).slice(0, 20);
+    if (q.length < 2) return send(env, m.chat.id, "Пример: /find Госсен", { replyTo: m.message_id });
+    const found = SKINS.filter((s) => [s.hero, s.name, s.hero_en, s.name_en]
+      .some((x) => x && x.toLowerCase().includes(q))).slice(0, 20);
     await send(env, m.chat.id, found.length ? found.map(short).join("\n") : "Ничего не нашлось.");
   },
 
