@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Skin Collector</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="who">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <div class="who-name" id="who-name">Загрузка…</div>
+        <div class="who-sub" id="who-sub"></div>
+      </div>
+    </div>
+    <div class="bp" title="Battle Points"><span class="coin"></span><b id="bp">0</b></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="collection" class="on"><i class="ic ic-cards"></i>Коллекция</button>
+    <button data-tab="packs"><i class="ic ic-pack"></i>Паки</button>
+    <button data-tab="trades"><i class="ic ic-swap"></i>Обмены<em class="badge" id="trade-badge" hidden></em></button>
+    <button data-tab="profile"><i class="ic ic-crown"></i>Профиль</button>
+  </nav>
+
+  <div class="sheet-wrap" id="sheet-wrap" hidden>
+    <div class="sheet-bg" data-close></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
