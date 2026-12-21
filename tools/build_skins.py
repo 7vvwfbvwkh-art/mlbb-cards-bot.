@@ -23,6 +23,10 @@ data = parse(open("data/raw/Module_Skin__data.lua", encoding="utf-8").read())
 images = json.load(open("data/raw/images.json", encoding="utf-8"))
 ru_skin, ru_hero = tsv("data/ru_skins.tsv"), tsv("data/ru_heroes.tsv")
 
+# Готовые карточки рисует tools/render_cards.py (GitHub Actions) в ветку `cards`.
+CARDS_URL = "https://raw.githubusercontent.com/7vvwfbvwkh-art/mlbb-cards-bot./cards/{id}.jpg?v={v}"
+CARDS_VERSION = 1  # увеличь, если поменялся дизайн карточек: Telegram заново скачает картинки
+
 old_ids = {}
 if os.path.exists("skins.json"):
     for s in json.load(open("skins.json", encoding="utf-8")):
@@ -50,7 +54,8 @@ for hero, h in data.items():
                 "name": ru_skin.get(name, name),
                 "rarity": TIER_TO_RARITY[s.get("tier") or ""],
                 "series": TAG_RU.get(tag, tag),
-                "image": img["url"],
+                "image": CARDS_URL.format(id=sid, v=CARDS_VERSION),
+                "art": img["url"],
                 "hero_en": hero,
                 "name_en": name,
                 "wiki_key": wiki_key,

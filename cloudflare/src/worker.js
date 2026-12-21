@@ -103,8 +103,18 @@ async function send(env, chatId, text, { markup, skin, replyTo } = {}) {
   const base = { chat_id: chatId, parse_mode: "HTML", reply_markup: markup };
   if (replyTo) base.reply_parameters = { message_id: replyTo, allow_sending_without_reply: true };
   if (skin && skin.image) {
-    const r = await tg(env, "sendPhoto", { ...base, photo: skin.image, caption: text });
-    if (r.ok) return r;
+    // Картинку, которую Telegram уже скачивал, отправляем по file_id — быстрее и надёжнее
+    const cached = await first(env, "SELECT file_id FROM card_files WHERE url=?", skin.image);
+    for (const photo of cached ? [cached.file_id, skin.image] : [skin.image]) {
+      const r = await tg(env, "sendPhoto", { ...base, photo, caption: text });
+      if (r.ok) {
+        const sizes = r.result.photo || [];
+        if (photo === skin.image && sizes.length) {
+          await run(env, "INSERT OR REPLACE INTO card_files(url, file_id) VALUES(?, ?)", skin.image, sizes[sizes.length - 1].file_id);
+        }
+        return r;
+      }
+    }
   }
   return tg(env, "sendMessage", { ...base, text, link_preview_options: { is_disabled: true } });
 }
@@ -125,6 +135,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS chat_users (chat_id INTEGER, user_id INTEGER, PRIMARY KEY (chat_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS chats (chat_id INTEGER PRIMARY KEY, drops_enabled INTEGER NOT NULL DEFAULT 0, next_drop REAL NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS chat_drops (id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER NOT NULL, skin_id INTEGER NOT NULL, claimed_by INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS card_files (url TEXT PRIMARY KEY, file_id TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS trades (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id INTEGER NOT NULL, to_id INTEGER NOT NULL, offer_skin INTEGER NOT NULL, want_skin INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at REAL NOT NULL)`,
 ];
 
