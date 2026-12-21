@@ -113,10 +113,11 @@ def render(skin, art: Image.Image) -> Image.Image:
     # --- арт: заполняет окно по ширине, обрезается снизу ---
     iw, ih = w - 2 * b, h - 2 * b
     src = art.convert("RGB")
-    src = src.crop((3, 3, src.width - 3, src.height - 3))  # у портретов вики тонкая рамка
+    e = max(3, round(src.width / 80))  # у портретов вики тонкая рамка (3 px на 240 px)
+    src = src.crop((e, e, src.width - e, src.height - e))
     scale = max(iw / src.width, ih / src.height)
     src = src.resize((math.ceil(src.width * scale), math.ceil(src.height * scale)), Image.LANCZOS)
-    if scale > 2:  # сильно увеличенный арт слегка повышаем в резкости
+    if scale / SS > 2:  # сильно растянутый (не увеличенный нейросетью) арт слегка повышаем в резкости
         src = src.filter(ImageFilter.UnsharpMask(radius=px(1.2), percent=60, threshold=2))
     top = int((src.height - ih) * 0.12)
     src = src.crop(((src.width - iw) // 2, top, (src.width - iw) // 2 + iw, top + ih))

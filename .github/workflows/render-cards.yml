@@ -17,7 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pillow==11.*
-      - run: python tools/render_cards.py out
+      - name: HD art (if upscaled)
+        run: git fetch --depth=1 origin art-hd && git worktree add arthd FETCH_HEAD || mkdir -p arthd
+      - run: python tools/render_cards.py out --art-dir arthd
       - name: Publish to branch "cards"
         run: |
           cd out

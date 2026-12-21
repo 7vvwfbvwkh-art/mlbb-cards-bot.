@@ -1,0 +1,56 @@
+name: upscale-art
+# Увеличивает арты нейросетью Real-ESRGAN и складывает их в ветку `art-hd`.
+# Уже увеличенные арты не пересчитываются. После — перерисовывает карточки.
+on:
+  push:
+    branches: [main]
+    paths: [skins.json, tools/upscale_art.py, .github/workflows/upscale-art.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: upscale-art, cancel-in-progress: false }
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing HD art
+        run: git fetch --depth=1 origin art-hd && git worktree add existing FETCH_HEAD || mkdir -p existing
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
+      - run: python tools/upscale_art.py out --shard ${{ matrix.shard }} --shards 8 --existing existing
+      - uses: actions/upload-artifact@v4
+        with: { name: "art-${{ matrix.shard }}", path: out, if-no-files-found: ignore, retention-days: 1 }
+  publish:
+    needs: upscale
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout art-hd
+        run: |
+          if git fetch --depth=1 origin art-hd; then git worktree add arthd FETCH_HEAD; else mkdir arthd && git -C arthd init -q; fi
+      - uses: actions/download-artifact@v4
+        with: { path: new, pattern: "art-*", merge-multiple: true }
+      - name: Publish
+        run: |
+          mkdir -p new && cp -n new/*.webp arthd/ 2>/dev/null || true
+          cd arthd
+          git checkout -q -B art-hd
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "HD art: $(ls *.webp | wc -l) files"
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" art-hd
+          echo NEW=1 >> "$GITHUB_ENV"
+      - name: Re-render cards
+        if: env.NEW == '1'
+        run: gh workflow run render-cards.yml --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
