@@ -98,6 +98,12 @@ async def cmd_help(msg: Message):
     await msg.answer(HELP.format(n=len(catalog)))
 
 
+@router.message(Command("myid"))
+async def cmd_myid(msg: Message):
+    admin = "\n👑 Ты админ бота: /drop без перезарядки." if msg.from_user.id in config.ADMIN_IDS else ""
+    await msg.reply(f"Твой Telegram ID: <code>{msg.from_user.id}</code>{admin}")
+
+
 @router.message(Command("rarity"))
 async def cmd_rarity(msg: Message):
     pool = [r for r in RARITY_ORDER if catalog.by_rarity[r]]
@@ -113,7 +119,8 @@ async def cmd_rarity(msg: Message):
 @router.message(Command("drop"))
 async def cmd_drop(msg: Message):
     uid = msg.from_user.id
-    wait = db.try_claim_daily(uid, config.DROP_COOLDOWN)
+    cooldown = 0 if uid in config.ADMIN_IDS else config.DROP_COOLDOWN
+    wait = db.try_claim_daily(uid, cooldown)
     if wait:
         await msg.reply(f"⏳ Следующая карточка через {fmt_wait(wait)}.")
         return

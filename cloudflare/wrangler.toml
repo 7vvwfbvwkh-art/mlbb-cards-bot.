@@ -15,6 +15,11 @@ database_name = "mlbb-cards"
 [triggers]
 crons = ["* * * * *"]
 
+# Telegram ID админов бота через запятую (узнать свой — команда /myid).
+# Админам /drop выдаётся без перезарядки.
+[vars]
+ADMIN_IDS = ""
+
 [observability]
 enabled = true
 
