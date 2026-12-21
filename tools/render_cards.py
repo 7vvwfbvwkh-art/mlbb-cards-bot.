@@ -9,10 +9,20 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "Montserrat.ttf")
-S = 2                      # суперсэмплинг: рисуем в 2× и уменьшаем
-W, H = 480, 760            # итоговый размер карточки
-BORDER = 12                # толщина внешней рамки
-R_OUT, R_IN = 30, 20       # радиусы скругления
+# Макет задаётся в «точках» для карточки 480×600 (пропорция 4:5 — Telegram показывает её
+# без размытых полос по бокам), затем всё масштабируется до OUT_W×OUT_H.
+BASE_W, BASE_H = 480, 600
+OUT_W, OUT_H = 1600, 2000
+SS = 2                                   # суперсэмплинг для гладких краёв
+S = OUT_W * SS / BASE_W                  # точек → пикселей рабочего холста
+W, H = OUT_W, OUT_H
+BORDER = 12                              # толщина внешней рамки, точек
+R_OUT, R_IN = 30, 20                     # радиусы скругления, точек
+
+
+def px(v):
+    return int(round(v * S))
+
 
 # цвет рамки (светлый, тёмный), акцент текста, число кристаллов
 STYLE = {
@@ -27,7 +37,7 @@ STYLE = {
 
 
 def font(size, weight="Bold"):
-    f = ImageFont.truetype(FONT, size * S)
+    f = ImageFont.truetype(FONT, px(size))
     f.set_variation_by_name(weight)
     return f
 
@@ -90,84 +100,81 @@ def gem(draw, cx, cy, r, fill, edge):
 
 def render(skin, art: Image.Image) -> Image.Image:
     st = STYLE[skin["rarity"]]
-    w, h, b = W * S, H * S, BORDER * S
+    w, h, b = px(BASE_W), px(BASE_H), px(BORDER)
     card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
     # --- внешняя рамка ---
     frame = holo_gradient(w, h) if st.get("holo") else vertical_gradient(w, h, st["light"], st["dark"])
-    card.paste(frame, (0, 0), rounded_mask(w, h, R_OUT * S))
-    # тонкий светлый кант по краю рамки
+    card.paste(frame, (0, 0), rounded_mask(w, h, px(R_OUT)))
     d = ImageDraw.Draw(card)
-    d.rounded_rectangle((S, S, w - S - 1, h - S - 1), R_OUT * S, outline=(255, 255, 255, 110), width=S)
+    d.rounded_rectangle((px(1), px(1), w - px(1) - 1, h - px(1) - 1), px(R_OUT),
+                        outline=(255, 255, 255, 110), width=px(1))
 
-    # --- арт ---
+    # --- арт: заполняет окно по ширине, обрезается снизу ---
     iw, ih = w - 2 * b, h - 2 * b
     src = art.convert("RGB")
     src = src.crop((3, 3, src.width - 3, src.height - 3))  # у портретов вики тонкая рамка
     scale = max(iw / src.width, ih / src.height)
     src = src.resize((math.ceil(src.width * scale), math.ceil(src.height * scale)), Image.LANCZOS)
-    src = src.crop(((src.width - iw) // 2, 0, (src.width - iw) // 2 + iw, ih))
+    if scale > 2:  # сильно увеличенный арт слегка повышаем в резкости
+        src = src.filter(ImageFilter.UnsharpMask(radius=px(1.2), percent=60, threshold=2))
+    top = int((src.height - ih) * 0.12)
+    src = src.crop(((src.width - iw) // 2, top, (src.width - iw) // 2 + iw, top + ih))
     inner = src.convert("RGBA")
 
-    # затемнение сверху и снизу под текст
-    shade = Image.new("RGBA", (iw, ih), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shade)
-    top_h, bot_start = int(ih * 0.16), int(ih * 0.58)
-    for y in range(top_h):
-        a = int(170 * (1 - y / top_h) ** 1.4)
-        sd.line([(0, y), (iw, y)], fill=(8, 10, 18, a))
-    for y in range(bot_start, ih):
-        t = (y - bot_start) / (ih - bot_start)
-        sd.line([(0, y), (iw, y)], fill=(8, 10, 18, int(245 * min(1, t * 1.35) ** 1.2)))
-    inner = Image.alpha_composite(inner, shade)
-    card.paste(inner, (b, b), rounded_mask(iw, ih, R_IN * S))
+    # затемнение сверху и снизу под текст (рисуем узкую полосу и растягиваем)
+    strip = Image.new("RGBA", (1, ih), (0, 0, 0, 0))
+    top_h, bot_start = int(ih * 0.16), int(ih * 0.52)
+    for y in range(ih):
+        a = 0
+        if y < top_h:
+            a = int(170 * (1 - y / top_h) ** 1.4)
+        elif y >= bot_start:
+            t_ = (y - bot_start) / (ih - bot_start)
+            a = int(245 * min(1, t_ * 1.35) ** 1.2)
+        strip.putpixel((0, y), (8, 10, 18, a))
+    inner = Image.alpha_composite(inner, strip.resize((iw, ih)))
+    card.paste(inner, (b, b), rounded_mask(iw, ih, px(R_IN)))
 
     d = ImageDraw.Draw(card)
-    # внутренний кант вокруг арта
-    d.rounded_rectangle((b, b, w - b - 1, h - b - 1), R_IN * S, outline=st["accent"] + (255,), width=2 * S)
+    d.rounded_rectangle((b, b, w - b - 1, h - b - 1), px(R_IN), outline=st["accent"] + (255,), width=px(2))
 
-    pad = b + 18 * S
+    pad = b + px(18)
     white = (255, 255, 255, 255)
+    shadow = dict(stroke_width=px(1), stroke_fill=(0, 0, 0, 170))
 
     # --- верх: редкость, кристаллы, номер ---
-    f_r = font(17, "ExtraBold")
-    d.text((pad, b + 16 * S), st["title"], font=f_r, fill=st["accent"] + (255,),
-           stroke_width=S, stroke_fill=(0, 0, 0, 160))
-    gy = b + 54 * S
+    d.text((pad, b + px(16)), st["title"], font=font(17, "ExtraBold"), fill=st["accent"] + (255,), **shadow)
+    gy = b + px(54)
     for i in range(st["gems"]):
-        gem(d, pad + 10 * S + i * 24 * S, gy, 10 * S, st["light"], (20, 20, 30))
-    num = f"#{skin['id']}"
-    f_n = font(17, "Bold")
-    tw = d.textlength(num, font=f_n)
-    d.text((w - pad - tw, b + 15 * S), num, font=f_n, fill=white, stroke_width=S, stroke_fill=(0, 0, 0, 160))
+        gem(d, pad + px(10) + i * px(24), gy, px(10), st["light"], (20, 20, 30))
+    num, f_n = f"#{skin['id']}", font(17, "Bold")
+    d.text((w - pad - d.textlength(num, font=f_n), b + px(15)), num, font=f_n, fill=white, **shadow)
 
     # --- низ: серия, название, герой ---
     max_w = w - 2 * pad
-    y = h - b - 26 * S
-    f_foot = font(10, "SemiBold")
-    foot = "MLBB · SKIN COLLECTOR"
+    y = h - b - px(26)
+    f_foot, foot = font(10, "SemiBold"), "MLBB · SKIN COLLECTOR"
     d.text(((w - d.textlength(foot, font=f_foot)) / 2, y), foot, font=f_foot, fill=(255, 255, 255, 120))
-    y -= 14 * S
-    d.line([(pad, y), (w - pad, y)], fill=st["accent"] + (120,), width=S)
+    y -= px(14)
+    d.line([(pad, y), (w - pad, y)], fill=st["accent"] + (120,), width=px(1))
 
-    f_hero = font(20, "SemiBold")
-    y -= 32 * S
-    d.text((pad, y), skin["hero"].upper(), font=f_hero, fill=st["accent"] + (255,))
+    y -= px(32)
+    d.text((pad, y), skin["hero"].upper(), font=font(20, "SemiBold"), fill=st["accent"] + (255,))
 
     f_name, lines = fit_text(d, skin["name"], max_w, [34, 30, 27, 24, 21], "Black")
     lh = int(f_name.size * 1.12)
-    y -= lh * len(lines) + 4 * S
+    y -= lh * len(lines) + px(4)
     for i, line in enumerate(lines):
-        d.text((pad, y + i * lh), line, font=f_name, fill=white, stroke_width=S, stroke_fill=(0, 0, 0, 200))
+        d.text((pad, y + i * lh), line, font=f_name, fill=white, stroke_width=px(1), stroke_fill=(0, 0, 0, 200))
 
     if skin.get("series"):
-        f_s = font(12, "Bold")
-        label = skin["series"].upper()
+        f_s, label = font(12, "Bold"), skin["series"].upper()
         lw = d.textlength(label, font=f_s)
-        y -= 32 * S
-        d.rounded_rectangle((pad, y, pad + lw + 20 * S, y + 22 * S), 11 * S,
-                            fill=st["dark"] + (230,), outline=st["accent"] + (255,), width=S)
-        d.text((pad + 10 * S, y + 4 * S), label, font=f_s, fill=white)
+        y -= px(32)
+        d.rounded_rectangle((pad, y, pad + lw + px(20), y + px(22)), px(11),
+                            fill=st["dark"] + (230,), outline=st["accent"] + (255,), width=px(1))
+        d.text((pad + px(10), y + px(4)), label, font=f_s, fill=white)
 
     out = card.resize((W, H), Image.LANCZOS)
     bg = Image.new("RGB", (W, H), (14, 16, 24))  # фон под скруглёнными углами
@@ -205,7 +212,7 @@ def main():
 
     def job(s):
         try:
-            render(s, load_art(s, a.art_dir)).save(os.path.join(a.out, f"{s['id']}.jpg"), quality=88, optimize=False)
+            render(s, load_art(s, a.art_dir)).save(os.path.join(a.out, f"{s['id']}.jpg"), quality=86, optimize=False)
             return None
         except Exception as e:
             return f"#{s['id']}: {e!r}"

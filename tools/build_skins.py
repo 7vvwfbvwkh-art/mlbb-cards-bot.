@@ -25,7 +25,7 @@ ru_skin, ru_hero = tsv("data/ru_skins.tsv"), tsv("data/ru_heroes.tsv")
 
 # Готовые карточки рисует tools/render_cards.py (GitHub Actions) в ветку `cards`.
 CARDS_URL = "https://raw.githubusercontent.com/7vvwfbvwkh-art/mlbb-cards-bot./cards/{id}.jpg?v={v}"
-CARDS_VERSION = 1  # увеличь, если поменялся дизайн карточек: Telegram заново скачает картинки
+CARDS_VERSION = 2  # увеличь, если поменялся дизайн карточек: Telegram заново скачает картинки
 
 old_ids = {}
 if os.path.exists("skins.json"):
