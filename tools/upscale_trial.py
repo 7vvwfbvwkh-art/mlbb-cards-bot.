@@ -1,6 +1,6 @@
 """Пробный апскейл нескольких артов двумя моделями Real-ESRGAN (сравнение качества)."""
 import io, json, os, subprocess, sys, time, urllib.request
-subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"])
+subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "torch", "torchvision", "--index-url", "https://download.pytorch.org/whl/cpu"])
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "spandrel", "pillow", "numpy"])
 import numpy as np, torch
 from PIL import Image
