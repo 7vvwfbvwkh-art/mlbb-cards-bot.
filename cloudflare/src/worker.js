@@ -6,6 +6,23 @@ import { handleUpdate, chatDrops, appState, BOT_COMMANDS } from "./bot.js";
 import { handleApi, handleImage } from "./api.js";
 
 const APP_TEXT = "🎴 Коллекция";
+const AVATAR_VERSION = "1"; // увеличь, если поменял public/avatar.jpg — бот поставит новую аватарку
+
+/** Ставит боту аватарку из public/avatar.jpg (один раз на версию). */
+async function ensureAvatar(env, origin) {
+  const row = await first(env, "SELECT v FROM meta WHERE k='avatar'");
+  if ((row && row.v === AVATAR_VERSION) || !env.ASSETS) return;
+  const img = await env.ASSETS.fetch(new Request(origin + "/avatar.jpg"));
+  if (!img.ok) return;
+  const form = new FormData();
+  form.append("photo", JSON.stringify({ type: "static", photo: "attach://avatar" }));
+  form.append("avatar", new Blob([await img.arrayBuffer()], { type: "image/jpeg" }), "avatar.jpg");
+  const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setMyProfilePhoto`, { method: "POST", body: form });
+  const j = await res.json();
+  if (!j.ok) console.log("setMyProfilePhoto:", j.description);
+  // запоминаем и при ошибке, чтобы не повторять загрузку на каждое сообщение
+  await run(env, "INSERT OR REPLACE INTO meta(k, v) VALUES('avatar', ?)", AVATAR_VERSION);
+}
 
 /** Запоминаем адрес Worker'а и один раз ставим кнопку приложения в меню бота. */
 async function ensureApp(env, origin) {
@@ -21,6 +38,7 @@ async function ensureApp(env, origin) {
     await tg(env, "setMyCommands", { commands: BOT_COMMANDS });
     if (r.ok) await run(env, "INSERT OR REPLACE INTO meta(k, v) VALUES('menu_url', ?)", url);
   }
+  await ensureAvatar(env, origin);
 }
 
 export default {
