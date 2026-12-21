@@ -1,0 +1,16 @@
+# Конфиг для деплоя из корня репозитория (Cloudflare Workers Builds).
+# Код Worker'а лежит в cloudflare/, подробности — cloudflare/README.md.
+name = "mlbb-cards-bot"
+main = "cloudflare/src/worker.js"
+compatibility_date = "2026-12-01"
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mlbb-cards"
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
