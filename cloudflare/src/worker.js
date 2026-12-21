@@ -35,6 +35,9 @@ function cfg(env, key) {
 }
 
 const now = () => Date.now() / 1000;
+
+// Админы бота (ADMIN_IDS в wrangler.toml): без перезарядки /drop
+const isAdmin = (env, uid) => String(env.ADMIN_IDS || "").split(/[\s,]+/).filter(Boolean).includes(String(uid));
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function roll(luck = 1) {
@@ -234,6 +237,11 @@ const COMMANDS = {
   async start(env, m) { await send(env, m.chat.id, helpText(env)); },
   async help(env, m) { await send(env, m.chat.id, helpText(env)); },
 
+  async myid(env, m) {
+    await send(env, m.chat.id, `Твой Telegram ID: <code>${m.from.id}</code>` +
+      (isAdmin(env, m.from.id) ? "\n👑 Ты админ бота: /drop без перезарядки." : ""), { replyTo: m.message_id });
+  },
+
   async rarity(env, m) {
     const pool = ORDER.filter((r) => BY_RARITY[r].length);
     const total = pool.reduce((a, r) => a + RARITIES[r].weight, 0);
@@ -246,7 +254,7 @@ const COMMANDS = {
   },
 
   async drop(env, m) {
-    const uid = m.from.id, t = now(), cd = cfg(env, "DROP_COOLDOWN");
+    const uid = m.from.id, t = now(), cd = isAdmin(env, uid) ? 0 : cfg(env, "DROP_COOLDOWN");
     // атомарно: обновится только если кулдаун прошёл
     const meta = await run(env, "UPDATE users SET last_drop=? WHERE user_id=? AND last_drop<=?", t, uid, t - cd);
     if (!meta.changes) {

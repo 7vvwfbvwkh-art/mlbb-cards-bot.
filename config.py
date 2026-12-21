@@ -16,3 +16,6 @@ PACK_PRICE = int(os.getenv("PACK_PRICE", 600))
 PACK_SIZE = int(os.getenv("PACK_SIZE", 3))
 
 PAGE_SIZE = 15
+
+# Telegram ID админов через запятую: у них /drop без перезарядки
+ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").replace(",", " ").split()}
